@@ -6,7 +6,7 @@ A desktop version of the classic pencil-and-paper game, drawn like a page on a c
 
 ## Download for Windows
 
-1. Get `DotsAndBoxes-Setup-1.5.0.exe` from the [latest release](https://github.com/edselleighton/DOTESANDBOXES1/releases/latest).
+1. Get `DotsAndBoxes-Setup-1.5.1.exe` from the [latest release](https://github.com/edselleighton/DOTESANDBOXES1/releases/latest).
 2. Run it, choose where to install the game, and keep the desktop shortcut ticked if you want one.
 
 You don't need Python or administrator rights. The installer isn't code-signed, so Windows may show "Windows protected your PC"; choose **More info**, then **Run anyway**. If your PC has Smart App Control turned on, Windows blocks the installer completely, and you can [run the game from source](#run-from-source) instead.
