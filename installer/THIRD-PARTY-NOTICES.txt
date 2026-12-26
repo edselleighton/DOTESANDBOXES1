@@ -1,5 +1,5 @@
 Dots and Boxes includes the following third-party software and font.
-Full GNU license texts are in the licenses folder next to this file.
+Full license texts named below are in the licenses folder next to this file.
 
 Qt 6 and Qt for Python (PySide6, Shiboken6)
   Copyright (C) The Qt Company Ltd. and other contributors.
@@ -17,7 +17,9 @@ FFmpeg (distributed with Qt Multimedia)
 
 Python, with Tcl/Tk, OpenSSL, libffi and bzip2
   Copyright (C) Python Software Foundation and the authors of each library.
-  License: _internal\licenses\python\LICENSE.txt covers all of them.
+  License: _internal\licenses\python\LICENSE.txt covers these.
+  Python also includes Expat (licenses\Expat.txt) and libmpdec
+  (licenses\libmpdec.txt). Other notices: https://docs.python.org/3/license.html
   liblzma, from XZ Utils, is in the public domain or 0BSD: https://tukaani.org/xz/
 
 NumPy (with OpenBLAS)
