@@ -124,7 +124,6 @@ class SetupPage(QWidget):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.addStretch()
         self.sheet = PaperSurface()
-        self.sheet.setMaximumWidth(940)
         self.sheet.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
         self.sheet_layout = QVBoxLayout(self.sheet)
         self.sheet_layout.setContentsMargins(32, 24, 32, 32)
@@ -206,7 +205,7 @@ class SetupPage(QWidget):
         self.start_button.clicked.connect(self.start_match)
         footer.addWidget(self.start_button)
         self.sheet_layout.addLayout(footer)
-        outer.addWidget(self.sheet)
+        outer.addWidget(self.sheet, alignment=Qt.AlignmentFlag.AlignHCenter)
         outer.addStretch()
 
         self.mode_group.idClicked.connect(self._mode_changed)
@@ -263,6 +262,7 @@ class SetupPage(QWidget):
 
     def resizeEvent(self, event):
         compact = self.height() < 500
+        self.sheet.setFixedWidth(min(940, max(1, self.width())))
         self.sheet_layout.setContentsMargins(24 if compact else 32, 16 if compact else 24,
                                              24 if compact else 32, 36 if compact else 40)
         self.sheet_layout.setSpacing(8 if compact else 16)

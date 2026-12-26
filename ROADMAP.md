@@ -14,7 +14,8 @@ and AI strategies. Work proceeds in the following dependency order.
 - [x] Add Settings, audio controls, original sound effects, and gentle background music.
 - [x] Add illustrated instructions, practice, and persistent local high scores.
 - [ ] Finish results, personal-best feedback, same-settings rematches, and celebration.
-- [ ] Complete visual/accessibility checks, end-to-end verification, and Windows packaging.
+- [ ] Complete visual/accessibility checks and end-to-end verification.
+- [x] Package the game as a Windows installer with its own icon.
 
 ## Completed foundation — October 19, 2026
 

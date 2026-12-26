@@ -1,7 +1,7 @@
 """Paper Club application shell, match navigation and window preferences."""
 
 from PySide6.QtCore import QEvent, QSignalBlocker, QTimer
-from PySide6.QtGui import QAction, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QMessageBox, QVBoxLayout,
 )
@@ -15,6 +15,7 @@ from ui.paper_panels import PausePanel, SettingsPage
 from ui.practice_page import PracticePage
 from ui.paper_style import Tabletop, load_heading_font, stylesheet
 from ui.scores_page import HighScoresPage
+from utils.assets import asset_path
 from utils.high_scores import HighScoreStore, match_record
 from utils.setup_preferences import SetupStore, WindowPreferences
 
@@ -362,6 +363,7 @@ def run():
     app = QApplication.instance() or QApplication([])
     app.setApplicationName("Dots and Boxes")
     app.setOrganizationName("Paper Club")
+    app.setWindowIcon(QIcon(asset_path("icon.ico")))
     window = PaperClubWindow()
     window.show_saved_window()
     return app.exec()
