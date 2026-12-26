@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QApplication
 
 from audio_support import quiet_audio
 from core.game_engine import MatchConfig
-from ui.qt_app import PaperClubWindow
+from ui.qt_app import PaperClubWindow, run
 from utils.setup_preferences import SetupStore
 
 
@@ -37,6 +37,14 @@ class PaperClubFlowTests(unittest.TestCase):
         self.addCleanup(self.window.match.stop)
         self.window.show()
         self.app.processEvents()
+
+    def test_windows_dark_mode_does_not_recolor_the_game(self):
+        # The offscreen display has no theme of its own, so check what run() asks for.
+        with patch("ui.qt_app.PaperClubWindow"), patch("ui.qt_app.QIcon"), \
+                patch("ui.qt_app.QApplication") as application:
+            run()
+        hints = application.instance.return_value.styleHints.return_value
+        hints.setColorScheme.assert_called_once_with(Qt.ColorScheme.Light)
 
     def test_play_opens_setup_and_back_restores_home(self):
         self.window.play_button.click()

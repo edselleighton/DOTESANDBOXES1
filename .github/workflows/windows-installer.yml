@@ -44,3 +44,26 @@ jobs:
         with:
           name: DotsAndBoxes-Setup
           path: dist/DotsAndBoxes-Setup-*.exe
+      - name: Build the Microsoft Store test package
+        shell: powershell
+        run: .\tools\build_msix.ps1 -Test
+      - name: Install the test package, play and uninstall
+        shell: powershell
+        run: .\tools\test_msix.ps1 -Package (Get-Item dist\DotsAndBoxes-Test-*.msix).FullName -Work "$env:RUNNER_TEMP\package-test"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: package-test-screens
+          path: ${{ runner.temp }}/package-test/*.png
+          if-no-files-found: ignore
+      - name: Build the Microsoft Store package
+        # Uses the Partner Center values in store/identity.json, and is skipped without them.
+        shell: powershell
+        run: |
+          if ((Get-Content store\identity.json -Raw | ConvertFrom-Json).name) { .\tools\build_msix.ps1 }
+          else { Write-Output 'store/identity.json is not filled in yet.' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DotsAndBoxes-Store
+          path: dist/DotsAndBoxes-Store-*.msix
+          if-no-files-found: ignore

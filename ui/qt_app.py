@@ -1,6 +1,6 @@
 """Paper Club application shell, match navigation and window preferences."""
 
-from PySide6.QtCore import QEvent, QSignalBlocker, QTimer
+from PySide6.QtCore import QEvent, QSignalBlocker, Qt, QTimer
 from PySide6.QtGui import QAction, QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QMessageBox, QVBoxLayout,
@@ -361,6 +361,8 @@ class PaperClubWindow(QMainWindow):
 
 def run():
     app = QApplication.instance() or QApplication([])
+    # The paper look is always light, so Windows dark mode must not recolor its controls.
+    app.styleHints().setColorScheme(Qt.ColorScheme.Light)
     app.setApplicationName("Dots and Boxes")
     app.setOrganizationName("Paper Club")
     app.setWindowIcon(QIcon(asset_path("icon.ico")))

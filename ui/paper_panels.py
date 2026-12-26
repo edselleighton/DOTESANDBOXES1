@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
 
 from ui.paper_style import BLUE, CORAL, INK, SAGE, PaperSurface, button, label
 from ui.paper_art import paper_icon
+from utils.assets import asset_path
 from utils.setup_preferences import AudioPreferences
 
 
@@ -89,10 +90,12 @@ class SettingsPage(QWidget):
         body.addWidget(label("Settings", "heading"))
         self.tabs = QTabBar()
         self.tabs.setExpanding(False)
+        self.tabs.setDrawBase(False)
         self.tabs.setAccessibleName("Settings sections")
         self.tabs.addTab(paper_icon("settings"), "Audio && Display")
         self.tabs.addTab(paper_icon("book"), "Instructions")
         self.tabs.setStyleSheet("""
+            QTabBar { background: transparent; }
             QTabBar::tab { background: #F1E8D8; color: #20394A; border: 1px solid #CBBDA3;
                 border-top-left-radius: 8px; border-top-right-radius: 8px;
                 padding: 12px 24px; min-height: 24px; font-weight: 600; }
@@ -228,7 +231,16 @@ class SettingsPage(QWidget):
         mute = QCheckBox("Mute")
         mute.setAccessibleName(f"Mute {title.lower()}")
         mute.setMinimumHeight(44)
-        mute.setStyleSheet("QCheckBox { spacing: 8px; } QCheckBox::indicator { width: 22px; height: 22px; }")
+        # Drawn here so the tick stays visible whatever accent color Windows uses.
+        check = asset_path("check.png").replace("\\", "/")
+        mute.setStyleSheet(f"""
+            QCheckBox {{ spacing: 8px; }}
+            QCheckBox::indicator {{ width: 20px; height: 20px; background: #FFFCF4;
+                border: 1px solid #A89F8D; border-radius: 5px; }}
+            QCheckBox::indicator:checked {{ background: #617B55; border-color: #617B55;
+                image: url("{check}"); }}
+            QCheckBox::indicator:focus {{ border: 2px solid #265A80; width: 18px; height: 18px; }}
+        """)
         row.addWidget(text)
         row.addWidget(slider, 1)
         row.addWidget(value)
