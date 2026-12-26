@@ -97,3 +97,23 @@ unchanged so that a new version upgrades the installed one.
 
 Settings and scores are stored in `%LOCALAPPDATA%\DotsAndBoxes`, outside the install
 folder, so they survive upgrades and uninstalling.
+
+## Build the Microsoft Store package
+
+The Store version is an MSIX package of the same PyInstaller build. The workflow above
+builds a test package on every run, installs it, plays it twice, checks that scores and
+settings are kept, and repeats that for someone who already used the ordinary installer.
+It also attaches the package to upload, built with the values in `store/identity.json`, as
+ `DotsAndBoxes-Store`. See [Publishing to the Microsoft Store](../store/SUBMISSION.md).
+
+To build it yourself, install the Windows SDK, build the executable, then run:
+
+```powershell
+.\tools\build_msix.ps1
+```
+
+Windows keeps the Store version's settings and scores in a private folder for the app, under
+`%LOCALAPPDATA%\Packages`, and removes them when it is uninstalled. Files already saved by another version stay in
+`%LOCALAPPDATA%\DotsAndBoxes`. The package version comes
+from `installer/version_info.txt`. The icons are drawn during the build; run
+`python tools/generate_store_images.py listing store/listing` to redraw the listing artwork.
