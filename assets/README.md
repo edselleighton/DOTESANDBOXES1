@@ -16,6 +16,10 @@ Generation prompt:
 sheet of paper, in the two player colors. It holds nine sizes from 16 to 256
 pixels. Regenerate it with `python tools/generate_icon.py`.
 
+## Check mark
+
+`check.png` is the tick shown in the Mute boxes, drawn in code for this project.
+
 ## Heading font
 
 `fonts/Fredoka.ttf` is the Fredoka variable font from the
