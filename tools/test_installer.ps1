@@ -1,7 +1,7 @@
 <#
 Install the game the way a player would, use it, then uninstall it.
 
-Checks the chosen folder, shortcuts, launch, a first move and saved settings,
+Checks the chosen folder, shortcuts, launch, a practice run, a match and saved data,
 and that uninstalling removes the game but keeps saved data. Scores and settings go to an
 isolated folder. Stops if the game is already installed.
 #>
@@ -24,7 +24,10 @@ function Assert-That($condition, $message) {
     Write-Output "ok: $message"
 }
 function Invoke-Button($root, $name) {
-    $match = New-Object System.Windows.Automation.PropertyCondition($Element::NameProperty, $name)
+    # Every screen exists from the start, so skip buttons on the hidden ones.
+    $match = New-Object System.Windows.Automation.AndCondition(
+        (New-Object System.Windows.Automation.PropertyCondition($Element::NameProperty, $name)),
+        (New-Object System.Windows.Automation.PropertyCondition($Element::IsOffscreenProperty, $false)))
     foreach ($try in 1..40) {
         $found = $root.FindFirst($Below, $match)
         if ($found) { break }
@@ -33,6 +36,10 @@ function Invoke-Button($root, $name) {
     if (-not $found) { throw "FAILED: no '$name' button" }
     $found.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
     Start-Sleep -Milliseconds 900
+}
+function Send-Enter($handle) {
+    [void][GameWindow]::PostMessage($handle, 0x100, [IntPtr]13, [IntPtr]0x1C0001)
+    Start-Sleep 1
 }
 function Save-Window($handle, $name) {
     $bitmap = New-Object System.Drawing.Bitmap 1200, 830
@@ -63,6 +70,8 @@ foreach ($path in $desktop, $menu) {
     Assert-That ((Test-Path $path) -and $shell.CreateShortcut($path).TargetPath -eq $exe) "shortcut opens the game: $path"
 }
 Assert-That (Test-Path (Join-Path $folder 'licenses\LGPL-3.0.txt')) 'license texts are included'
+$python = Get-Content (Join-Path $folder '_internal\licenses\python\LICENSE.txt') -Raw
+Assert-That ($python -match 'Apache License' -and $python -match 'libffi' -and $python -match 'Tcl') 'Python license covers its bundled libraries'
 Assert-That (-not (Get-ChildItem $folder -Recurse -Filter '*virtualkeyboard*')) 'no GPL-only Qt parts'
 Assert-That ((Get-ItemProperty $entry).DisplayName -eq 'Dots and Boxes') 'listed in installed apps'
 [System.Drawing.Icon]::ExtractAssociatedIcon($exe).ToBitmap().Save("$Work\exe-icon.png")
@@ -87,12 +96,21 @@ try {
     $root = $Element::FromHandle($window)
     Start-Sleep 1
     Save-Window $window 'home'
+    # In the exercise, Enter draws the missing side, which saves a practice score.
+    Invoke-Button $root 'High scores'
+    Invoke-Button $root 'Practice closing a box'
+    Send-Enter $window
+    Save-Window $window 'practice'
+    $scores = Join-Path $data 'DotsAndBoxes\scores.json'
+    Assert-That ((Test-Path $scores) -and @((Get-Content $scores -Raw | ConvertFrom-Json).practice).Count -eq 1) 'a move was drawn and the practice score was saved'
+    Invoke-Button $root 'Done'
+    Save-Window $window 'scores'
+    Invoke-Button $root 'Done'
     Invoke-Button $root 'Play'
     Save-Window $window 'setup'
     Invoke-Button $root 'Start match'
     Save-Window $window 'match'
-    [void][GameWindow]::PostMessage($window, 0x100, [IntPtr]13, [IntPtr]0x1C0001)
-    Start-Sleep 1
+    Send-Enter $window
     Save-Window $window 'first-move'
 } finally {
     [void]$game.CloseMainWindow()
@@ -105,7 +123,7 @@ Assert-That ((Get-Item $settings).LastWriteTimeUtc -gt $written -and $saved.setu
 $run = Start-Process (Join-Path $folder 'unins000.exe') -PassThru -Wait -ArgumentList $quiet
 foreach ($try in 1..40) { if (-not (Test-Path $exe)) { break }; Start-Sleep -Milliseconds 250 }
 foreach ($path in $exe, $desktop, $menu, $entry) { Assert-That (-not (Test-Path $path)) "removed: $path" }
-Assert-That (Test-Path $settings) 'saved data kept'
+Assert-That ((Test-Path $settings) -and (Test-Path $scores)) 'saved settings and scores kept'
 
 $wizard = Start-Process $Setup -PassThru
 try {

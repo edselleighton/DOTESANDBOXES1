@@ -1,11 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
+import sys
 
 
 a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('assets', 'assets')],
+    # Python's own license file also covers the OpenSSL, Tcl/Tk and libffi it includes.
+    datas=[('assets', 'assets'), (os.path.join(sys.base_prefix, 'LICENSE.txt'), 'licenses/python')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

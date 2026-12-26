@@ -87,8 +87,9 @@ If Inno Setup was installed for all users, `ISCC.exe` is in
 
 The [Windows installer workflow](../.github/workflows/windows-installer.yml) does the
 same on every pull request. It then installs the game on a clean Windows machine,
-plays a move and uninstalls it, using `tools/test_installer.ps1`. The installer is
-attached to each run as `DotsAndBoxes-Setup`.
+completes the practice exercise, starts a match and uninstalls it, using
+`tools/test_installer.ps1`. The installer is attached to each run as
+`DotsAndBoxes-Setup`. Publish that tested file rather than a local build.
 
 For a new release, change the version in both `installer/DotsAndBoxes.iss` and
 `installer/version_info.txt`; a test checks that they match. Keep the `AppId`

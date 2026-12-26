@@ -33,10 +33,6 @@ OutputBaseFilename=DotsAndBoxes-Setup-{#AppVersion}
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
-[InstallDelete]
-; Clear the previous version's libraries so that upgrades leave nothing stale.
-Type: filesandordirs; Name: "{app}\_internal"
-
 [Files]
 Source: "..\dist\DotsAndBoxes\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion

@@ -15,22 +15,14 @@ FFmpeg (distributed with Qt Multimedia)
   License: licenses\LGPL-2.1.txt
   Source:  https://download.qt.io/official_releases/ and https://ffmpeg.org
 
-Python
-  Copyright (C) Python Software Foundation.
-  License: https://docs.python.org/3/license.html
-  That page also covers the libraries included with Python, such as libffi,
-  bzip2 and zlib. liblzma, from XZ Utils, is in the public domain or 0BSD:
-  https://tukaani.org/xz/
-
-Tcl/Tk
-  License: https://www.tcl-lang.org/software/tcltk/license.html
+Python, with Tcl/Tk, OpenSSL, libffi and bzip2
+  Copyright (C) Python Software Foundation and the authors of each library.
+  License: _internal\licenses\python\LICENSE.txt covers all of them.
+  liblzma, from XZ Utils, is in the public domain or 0BSD: https://tukaani.org/xz/
 
 NumPy (with OpenBLAS)
   Copyright (C) NumPy Developers.
   License: included in the numpy-*.dist-info folder in _internal.
-
-OpenSSL
-  License: https://www.openssl.org/source/license.html (Apache License 2.0)
 
 PyInstaller bootloader
   License: https://pyinstaller.org/en/stable/license.html
