@@ -4,7 +4,16 @@ A desktop version of the classic pencil-and-paper game, drawn like a page on a c
 
 ![Preview of the game: starting a match against the computer, drawing lines, using a hint, closing boxes and winning](docs/preview.gif)
 
-## Play
+## Download for Windows
+
+1. Get `DotsAndBoxes-Setup-1.5.0.exe` from the [latest release](https://github.com/edselleighton/DOTESANDBOXES1/releases/latest).
+2. Run it, choose where to install the game, and keep the desktop shortcut ticked if you want one.
+
+You don't need Python or administrator rights. The installer isn't code-signed, so Windows may show "Windows protected your PC"; choose **More info**, then **Run anyway**. If your PC has Smart App Control turned on, Windows blocks the installer completely, and you can [run the game from source](#run-from-source) instead.
+
+To remove the game, use **Settings > Apps > Installed apps**. Your scores and settings are kept in case you install it again.
+
+## Run from source
 
 You need [Python 3.10 or newer](https://www.python.org/downloads/) with Tkinter, which the standard Windows installer includes.
 
@@ -51,7 +60,7 @@ You can ask for a hint at any point on your turn. In two-player games you can al
 
 - A practice exercise for closing your first box
 - High scores saved on your computer
-- Original music and sounds, with separate volume controls
+- Original music and pencil-and-paper sounds, with separate volume controls
 - Reduced motion and stronger board contrast settings
 
 ## Project layout
@@ -63,7 +72,8 @@ You can ask for a hint at any point on your turn. In two-player games you can al
 | `utils` | Saved settings, high scores and shared constants |
 | `assets` | Pictures, fonts and sounds |
 | `tests` | Automated tests |
-| `tools` | The script that generates the sounds |
+| `tools` | The scripts that generate the sounds and the icon |
+| `installer` | The Windows installer setup |
 | `docs` | Guides and the preview above |
 
 Built with Python, PySide6 and NumPy. Read more in the [playing guide](docs/GUIDE.md), the [development notes](docs/DEVELOPMENT.md) and the [roadmap](ROADMAP.md).

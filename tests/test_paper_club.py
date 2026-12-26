@@ -121,6 +121,16 @@ class PaperClubFlowTests(unittest.TestCase):
                             self.assertTrue(self.window.rect().contains(bounds), control.objectName())
                             self.assertGreaterEqual(control.height(), 44)
 
+    def test_setup_sheet_is_centered_at_every_window_size(self):
+        self.window.show_setup()
+        for width, height in ((800, 480), (1180, 780), (1920, 1080)):
+            self.window.resize(width, height)
+            self.app.processEvents()
+            sheet = self.window.setup.sheet
+            left = sheet.mapTo(self.window, sheet.rect().topLeft()).x()
+            right = self.window.width() - left - sheet.width()
+            self.assertLessEqual(abs(left - right), 1, (width, height))
+
 
 class MatchLaunchTests(unittest.TestCase):
     def test_default_launch_and_paper_club_alias_open_qt(self):

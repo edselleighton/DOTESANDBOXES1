@@ -69,7 +69,30 @@ Build with the tracked PyInstaller specification:
 pyinstaller DotsAndBoxes.spec
 ```
 
-The executable is generated at `dist/DotsAndBoxes.exe`. The `build/` and `dist/`
-directories are intentionally excluded from version control. Final verification
-of the Qt executable and its bundled assets is planned for the packaging milestone;
-the current UI milestone is verified from Python source.
+The game is generated in `dist/DotsAndBoxes/`, with `DotsAndBoxes.exe` inside. The
+`build/` and `dist/` directories are intentionally excluded from version control.
+
+## Build the Windows installer
+
+Install [Inno Setup 6](https://jrsoftware.org/isinfo.php), build the executable as
+above, then run this from the repository root:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\DotsAndBoxes.iss
+```
+
+If Inno Setup was installed for all users, `ISCC.exe` is in
+`C:\Program Files (x86)\Inno Setup 6` instead. The installer is written to
+`dist/DotsAndBoxes-Setup-<version>.exe`.
+
+The [Windows installer workflow](../.github/workflows/windows-installer.yml) does the
+same on every pull request. It then installs the game on a clean Windows machine,
+plays a move and uninstalls it, using `tools/test_installer.ps1`. The installer is
+attached to each run as `DotsAndBoxes-Setup`.
+
+For a new release, change the version in both `installer/DotsAndBoxes.iss` and
+`installer/version_info.txt`; a test checks that they match. Keep the `AppId`
+unchanged so that a new version upgrades the installed one.
+
+Settings and scores are stored in `%LOCALAPPDATA%\DotsAndBoxes`, outside the install
+folder, so they survive upgrades and uninstalling.

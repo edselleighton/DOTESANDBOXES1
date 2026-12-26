@@ -1,0 +1,41 @@
+Dots and Boxes includes the following third-party software and font.
+Full GNU license texts are in the licenses folder next to this file.
+
+Qt 6 and Qt for Python (PySide6, Shiboken6)
+  Copyright (C) The Qt Company Ltd. and other contributors.
+  Used under the GNU Lesser General Public License, version 3.
+  License: licenses\LGPL-3.0.txt, which adds to licenses\GPL-3.0.txt
+  Source:  https://download.qt.io/official_releases/
+  The Qt libraries are separate files in _internal\PySide6 and can be replaced
+  with compatible builds.
+
+FFmpeg (distributed with Qt Multimedia)
+  Copyright (C) the FFmpeg developers.
+  Used under the GNU Lesser General Public License, version 2.1 or later.
+  License: licenses\LGPL-2.1.txt
+  Source:  https://download.qt.io/official_releases/ and https://ffmpeg.org
+
+Python
+  Copyright (C) Python Software Foundation.
+  License: https://docs.python.org/3/license.html
+  That page also covers the libraries included with Python, such as libffi,
+  bzip2 and zlib. liblzma, from XZ Utils, is in the public domain or 0BSD:
+  https://tukaani.org/xz/
+
+Tcl/Tk
+  License: https://www.tcl-lang.org/software/tcltk/license.html
+
+NumPy (with OpenBLAS)
+  Copyright (C) NumPy Developers.
+  License: included in the numpy-*.dist-info folder in _internal.
+
+OpenSSL
+  License: https://www.openssl.org/source/license.html (Apache License 2.0)
+
+PyInstaller bootloader
+  License: https://pyinstaller.org/en/stable/license.html
+  (GPL with an exception that allows distributing bundled applications)
+
+Fredoka font
+  Copyright The Fredoka Project Authors.
+  Used under the SIL Open Font License 1.1, included in _internal\assets\fonts\OFL.txt.
