@@ -18,7 +18,7 @@ These files stay in your own Windows user folder. The game never uploads them.
 - **Microsoft Store version:** uninstall the game, and Windows removes the data the Store version saved.
 - **Any other version:** delete the `DotsAndBoxes` folder in `%LOCALAPPDATA%`. If you used another version before the Store one, delete this folder too.
 
-Microsoft handles downloads and purchases under its own [privacy statement](https://privacy.microsoft.com/privacystatement).
+The game is free, with nothing to buy. Microsoft handles Store downloads under its own [privacy statement](https://privacy.microsoft.com/privacystatement).
 
 ## Questions
 

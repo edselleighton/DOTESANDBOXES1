@@ -32,7 +32,12 @@ inside. Don't upload the `Test` package.
 
 ## 4. Fill in the submission
 
-**Pricing and availability:** all markets, public, free.
+**Pricing and availability**
+
+- Markets: all, with public visibility
+- Base price: **Free**
+- Free trial and sale pricing: none
+- Add-ons: don't create any. The game is free to play, with no ads or in-app purchases.
 
 **Properties**
 
