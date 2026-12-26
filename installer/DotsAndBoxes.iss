@@ -1,6 +1,6 @@
 ; Inno Setup script. Build the game with PyInstaller first; see docs/DEVELOPMENT.md.
 #define AppName "Dots and Boxes"
-#define AppVersion "1.5.0"
+#define AppVersion "1.5.1"
 #define AppExe "DotsAndBoxes.exe"
 #define AppUrl "https://github.com/edselleighton/DOTESANDBOXES1"
 
